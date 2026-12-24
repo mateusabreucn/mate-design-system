@@ -1,0 +1,1250 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "mate",
+  "homepage": "https://mateds.mateusdev.io",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "Theme",
+      "description": "Tokens, palettes and base styles, plus the cn helper. Use it with shadcn init.",
+      "extends": "none",
+      "dependencies": [
+        "clsx@^2",
+        "tailwind-merge@^3"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "styles/mate/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "styles/mate/tokens.css"
+        },
+        {
+          "path": "src/styles/palettes.css",
+          "type": "registry:file",
+          "target": "styles/mate/palettes.css"
+        },
+        {
+          "path": "src/styles/theme.css",
+          "type": "registry:file",
+          "target": "styles/mate/theme.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "styles/mate/base.css"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn",
+      "description": "Merges class names and resolves Tailwind conflicts.",
+      "dependencies": [
+        "clsx@^2",
+        "tailwind-merge@^3"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "styles",
+      "type": "registry:lib",
+      "title": "Shared styles",
+      "description": "Class strings shared by controls and popups, and the StyledProps type.",
+      "files": [
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "date",
+      "type": "registry:lib",
+      "title": "Date input helpers",
+      "dependencies": [
+        "date-fns@^4"
+      ],
+      "files": [
+        {
+          "path": "src/lib/date.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "file",
+      "type": "registry:lib",
+      "title": "File helpers",
+      "files": [
+        {
+          "path": "src/lib/file.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-controlled",
+      "type": "registry:hook",
+      "title": "useControlled",
+      "files": [
+        {
+          "path": "src/hooks/use-controlled.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "theme-provider",
+      "type": "registry:lib",
+      "title": "ThemeProvider",
+      "description": "Mode, base and brand at runtime, saved between visits. Optional.",
+      "files": [
+        {
+          "path": "src/lib/theme/provider.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/theme/theme.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "locale",
+      "type": "registry:lib",
+      "title": "Locale",
+      "description": "MateProvider and useLocale. Components render in English without a provider.",
+      "dependencies": [
+        "date-fns@^4"
+      ],
+      "files": [
+        {
+          "path": "src/lib/locale/provider.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/locale/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/locale/en-us.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "locale-pt-br",
+      "type": "registry:lib",
+      "title": "Brazilian Portuguese",
+      "dependencies": [
+        "date-fns@^4"
+      ],
+      "registryDependencies": [
+        "@mate/locale"
+      ],
+      "files": [
+        {
+          "path": "src/lib/locale/pt-br.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "locale-es",
+      "type": "registry:lib",
+      "title": "Spanish",
+      "dependencies": [
+        "date-fns@^4"
+      ],
+      "registryDependencies": [
+        "@mate/locale"
+      ],
+      "files": [
+        {
+          "path": "src/lib/locale/es.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/dialog",
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "dependencies": [
+        "class-variance-authority@^0.7"
+      ],
+      "registryDependencies": [
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "class-variance-authority@^0.7"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "dependencies": [
+        "class-variance-authority@^0.7"
+      ],
+      "registryDependencies": [
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/locale",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "class-variance-authority@^0.7"
+      ],
+      "registryDependencies": [
+        "@mate/spinner",
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "dependencies": [
+        "@phosphor-icons/react@^2",
+        "date-fns@^4"
+      ],
+      "registryDependencies": [
+        "@mate/button",
+        "@mate/locale",
+        "@mate/use-controlled",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "dependencies": [
+        "class-variance-authority@^0.7"
+      ],
+      "registryDependencies": [
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "choice-card",
+      "type": "registry:ui",
+      "title": "Choice Card",
+      "registryDependencies": [
+        "@mate/checkbox",
+        "@mate/radio-group",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/choice-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/locale",
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/dialog",
+        "@mate/locale",
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/dropdown-menu",
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "dependencies": [
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/button",
+        "@mate/locale"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2",
+        "date-fns@^4"
+      ],
+      "registryDependencies": [
+        "@mate/calendar",
+        "@mate/date",
+        "@mate/locale",
+        "@mate/styles",
+        "@mate/use-controlled",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description List",
+      "registryDependencies": [
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/description-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2",
+        "class-variance-authority@^0.7"
+      ],
+      "registryDependencies": [
+        "@mate/locale",
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "registryDependencies": [
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/locale",
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "dependencies": [
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/file",
+        "@mate/locale",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/locale",
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP Input",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/otp-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "dependencies": [
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/button",
+        "@mate/locale",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "dependencies": [
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/input",
+        "@mate/locale",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2",
+        "class-variance-authority@^0.7"
+      ],
+      "registryDependencies": [
+        "@mate/dialog",
+        "@mate/locale",
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/button",
+        "@mate/locale",
+        "@mate/sheet",
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "registryDependencies": [
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "dependencies": [
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/locale",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "dependencies": [
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/stat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "dependencies": [
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/locale",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "dependencies": [
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "dependencies": [
+        "@base-ui/react@^1",
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/button",
+        "@mate/locale",
+        "@mate/spinner",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "dependencies": [
+        "@base-ui/react@^1"
+      ],
+      "registryDependencies": [
+        "@mate/styles",
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "typography",
+      "type": "registry:ui",
+      "title": "Typography",
+      "dependencies": [
+        "class-variance-authority@^0.7"
+      ],
+      "registryDependencies": [
+        "@mate/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/typography.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-checkout",
+      "type": "registry:block",
+      "title": "Checkout",
+      "registryDependencies": [
+        "@mate/button",
+        "@mate/choice-card",
+        "@mate/field",
+        "@mate/input",
+        "@mate/number-input",
+        "@mate/radio-group",
+        "@mate/separator",
+        "@mate/typography"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/checkout.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-dashboard",
+      "type": "registry:block",
+      "title": "Dashboard",
+      "dependencies": [
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/avatar",
+        "@mate/badge",
+        "@mate/button",
+        "@mate/progress",
+        "@mate/sidebar",
+        "@mate/stat",
+        "@mate/table",
+        "@mate/typography"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-data-table",
+      "type": "registry:block",
+      "title": "Data Table",
+      "dependencies": [
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/badge",
+        "@mate/button",
+        "@mate/checkbox",
+        "@mate/dropdown-menu",
+        "@mate/empty-state",
+        "@mate/input",
+        "@mate/pagination",
+        "@mate/table",
+        "@mate/toggle-group",
+        "@mate/typography"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/data-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-onboarding",
+      "type": "registry:block",
+      "title": "Onboarding",
+      "registryDependencies": [
+        "@mate/button",
+        "@mate/choice-card",
+        "@mate/description-list",
+        "@mate/field",
+        "@mate/file-upload",
+        "@mate/input",
+        "@mate/stepper",
+        "@mate/typography"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/onboarding.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-settings",
+      "type": "registry:block",
+      "title": "Settings",
+      "registryDependencies": [
+        "@mate/alert-dialog",
+        "@mate/button",
+        "@mate/field",
+        "@mate/input",
+        "@mate/select",
+        "@mate/switch",
+        "@mate/textarea",
+        "@mate/typography"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/settings.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-sign-in",
+      "type": "registry:block",
+      "title": "Sign In",
+      "dependencies": [
+        "@phosphor-icons/react@^2"
+      ],
+      "registryDependencies": [
+        "@mate/button",
+        "@mate/checkbox",
+        "@mate/field",
+        "@mate/input",
+        "@mate/password-input",
+        "@mate/separator",
+        "@mate/typography"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sign-in.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-team",
+      "type": "registry:block",
+      "title": "Team",
+      "registryDependencies": [
+        "@mate/avatar",
+        "@mate/badge",
+        "@mate/button",
+        "@mate/choice-card",
+        "@mate/dialog",
+        "@mate/field",
+        "@mate/input",
+        "@mate/radio-group",
+        "@mate/select",
+        "@mate/typography"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/team.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-two-factor",
+      "type": "registry:block",
+      "title": "Two Factor",
+      "registryDependencies": [
+        "@mate/button",
+        "@mate/field",
+        "@mate/otp-input",
+        "@mate/typography"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/two-factor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
