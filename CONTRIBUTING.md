@@ -41,31 +41,13 @@ The conventions every component follows are in the docs under Architecture.
 
 ## Publishing
 
-`pnpm build` writes a static site to `apps/docs/dist`. The server needs to:
+A push to `main` publishes the site. [deploy/README.md](deploy/README.md) explains how it
+works, how to roll back and how to prepare the server.
 
-- answer unknown paths with `index.html`, so links into the docs work;
-- serve `/.well-known/`, which some configurations block along with other dot files;
-- use HTTPS, since whoever can change these files changes what people install.
-
-With nginx (adjust the paths):
-
-```nginx
-server {
-    server_name mateds.mateusdev.io;
-    root /var/www/mateds;
-    add_header X-Content-Type-Options nosniff always;
-    add_header Referrer-Policy strict-origin-when-cross-origin always;
-    add_header X-Frame-Options SAMEORIGIN always;
-    server_tokens off;
-
-    location / { try_files $uri $uri/ /index.html; }
-    location /r/ { try_files $uri =404; }
-    location /.well-known/agent-skills/ { try_files $uri =404; }
-}
-```
+`deploy/test.sh` runs the built image with the limits it has on the server.
 
 To move to another domain, change `apps/docs/src/site/site-url.ts` and the address in
-`README.md`, rebuild, and keep the old address redirecting. Projects that installed Mate
+`README.md`, `deploy/mate.caddy` and `.github/workflows/deploy.yml`, rebuild, and keep the old address redirecting. Projects that installed Mate
 have it saved in `components.json`. If the old domain is ever given up, whoever
 registers it can answer those requests with their own code.
 

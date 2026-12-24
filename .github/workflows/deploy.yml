@@ -1,0 +1,90 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  # Redeploy or roll back: any commit that is already on main.
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full commit SHA on main
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  SHA: ${{ inputs.sha || github.sha }}
+
+jobs:
+  checks:
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/ci.yml
+
+  image:
+    name: Image
+    needs: checks
+    # A manual run skips the checks: they already ran when the commit reached main.
+    if: ${{ !cancelled() && (needs.checks.result == 'success' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Only commits on main
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::not a full SHA"; exit 1; }
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::$SHA is not on main"; exit 1; }
+          git checkout --quiet "$SHA"
+          echo "IMAGE=ghcr.io/$GITHUB_REPOSITORY_OWNER/mate-docs:$SHA" >> "$GITHUB_ENV"
+      - name: Build and test as it runs on the server
+        run: |
+          docker build -f deploy/Dockerfile -t "$IMAGE" .
+          IMAGE_TAG="$SHA" deploy/test.sh
+      # After the build, so the code being built never sees the registry login.
+      - name: Publish
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<<"$TOKEN"
+          # A published version is never replaced: a rollback runs what ran before.
+          docker manifest inspect "$IMAGE" >/dev/null 2>&1 || docker push "$IMAGE"
+
+  deploy:
+    name: VPS
+    needs: image
+    # Turned on with the repository variable DEPLOY_ENABLED, once the server is ready.
+    if: ${{ !cancelled() && needs.image.result == 'success' && vars.DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://mateds.mateusdev.io
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    permissions: {}
+    steps:
+      - name: Run the only command this key can run
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes \
+            -o ConnectTimeout=20 -o ServerAliveInterval=15 "deploy-mate@$VPS_HOST" "deploy $SHA"
+      - name: The public site answers
+        run: |
+          curl -fsS --retry 5 --retry-delay 5 --retry-all-errors --max-time 15 -o /dev/null https://mateds.mateusdev.io/
+          curl -fsS --max-time 15 https://mateds.mateusdev.io/r/button.json | grep -q '"name": "button"'
