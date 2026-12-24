@@ -1,0 +1,21 @@
+{
+  "name": "mate-design-system",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "dev": "pnpm registry:build && pnpm --filter docs dev",
+    "build": "pnpm registry:build && pnpm --filter docs build",
+    "registry:build": "pnpm --filter docs ai:build && node packages/ui/scripts/generate-registry.mjs && shadcn build registry.json --cwd packages/ui --output ../../apps/docs/public/r",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "registry:check": "pnpm --filter docs ai:build --check && node packages/ui/scripts/generate-registry.mjs --check",
+    "check": "pnpm registry:check && pnpm typecheck && pnpm test && pnpm build",
+    "audit": "pnpm audit --prod"
+  },
+  "devDependencies": {
+    "shadcn": "^4.23.0"
+  }
+}

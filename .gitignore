@@ -1,0 +1,9 @@
+node_modules
+dist
+*.tsbuildinfo
+.DS_Store
+.env*
+.vite
+apps/docs/public/r
+apps/docs/public/llms*.txt
+apps/docs/public/.well-known/
