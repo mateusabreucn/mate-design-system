@@ -1,0 +1,38 @@
+# Runs inside the Mate container. HTTPS is handled by the shared Caddy in front of it.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		Content-Security-Policy "frame-ancestors 'self'"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+
+	# Hashed file names never change.
+	handle /assets/* {
+		@exists file
+		header @exists Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# Read by install tools: a missing file must be a 404, never the HTML page.
+	@tools path /r/* /.well-known/*
+	handle @tools {
+		header Cache-Control "no-cache"
+		file_server
+	}
+
+	handle {
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

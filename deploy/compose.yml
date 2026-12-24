@@ -1,0 +1,30 @@
+# Installed on the VPS as /opt/mate/compose.yml, owned by root. CI only chooses IMAGE_TAG.
+# No ports, volumes, secrets or internet access.
+name: mate
+
+services:
+  web:
+    image: ghcr.io/mateusabreucn/mate-docs:${IMAGE_TAG:?set IMAGE_TAG}
+    restart: unless-stopped
+    user: '65534:65534'
+    read_only: true
+    tmpfs: ['/tmp:size=16m,noexec,nosuid,nodev']
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options: { max-size: '5m', max-file: '2' }
+    networks:
+      edge:
+        aliases: [mate-web]
+
+networks:
+  # Only this container and the shared Caddy. Created by setup.sh. Never use the `proxy` network
+  # here: the containers of other projects are on it.
+  edge:
+    name: mate_edge
+    external: true
