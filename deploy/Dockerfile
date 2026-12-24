@@ -9,6 +9,15 @@ RUN pnpm install --frozen-lockfile
 RUN pnpm build
 
 FROM caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+# The base image names its own repository here, and the registry refuses an image that claims
+# to come from a repository the publisher does not own.
+LABEL org.opencontainers.image.source="https://github.com/mateusabreucn/mate-design-system" \
+      org.opencontainers.image.title="mate-docs" \
+      org.opencontainers.image.description="Mate design system documentation" \
+      org.opencontainers.image.url="https://mateds.mateusdev.io" \
+      org.opencontainers.image.documentation="https://mateds.mateusdev.io" \
+      org.opencontainers.image.vendor="Mateus Abreu" \
+      org.opencontainers.image.licenses="MIT"
 # The binary may bind low ports by default. It listens on 8080 here, and with every capability
 # dropped (compose.yml) the kernel refuses to start a binary that asks for one.
 RUN setcap -r /usr/bin/caddy
