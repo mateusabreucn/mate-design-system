@@ -35,8 +35,7 @@ Run on the VPS with your admin user. Nothing here restarts another project.
 
    It must end with `ready`.
 
-2. Let the server pull the image. If root is already logged in to `ghcr.io` with a
-   `read:packages` token of the same GitHub account, there is nothing to do.
+2. The image is public, so the server needs no registry login.
 
 3. Connect the shared Caddy to Mate's network, without a restart:
 
