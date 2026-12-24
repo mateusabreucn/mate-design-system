@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@import '@mate-ui/react/styles.css';
+
+/* In this repo the library is read from source, so scan that too. */
+@source "../../../packages/ui/src";
+
+/* Portaled popups always sit above the app. */
+#root {
+  isolation: isolate;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* Syntax colors for code blocks, derived from the tokens. */
+:root {
+  --sh-class: var(--foreground);
+  --sh-identifier: var(--foreground);
+  --sh-sign: var(--muted-foreground);
+  --sh-property: var(--muted-foreground);
+  --sh-entity: var(--info);
+  --sh-jsxliterals: var(--foreground);
+  --sh-string: var(--success);
+  --sh-keyword: var(--info);
+  --sh-comment: var(--muted-foreground);
+}
+
+@utility prose-docs {
+  & > * + * {
+    margin-top: 1rem;
+  }
+  & h2 {
+    margin-top: 2.75rem;
+    scroll-margin-top: 1.5rem;
+    font-size: 1.3125rem;
+    line-height: 1.25;
+  }
+  & h3 {
+    margin-top: 2rem;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+  & p,
+  & li {
+    line-height: 1.7;
+    max-width: 68ch;
+  }
+  & p strong,
+  & li strong {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+  & code:not(pre code) {
+    border-radius: var(--radius-xs);
+    background-color: var(--muted);
+    padding: 0.1em 0.3em;
+    font-family: var(--typeface-mono);
+    font-size: 0.875em;
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  & li + li {
+    margin-top: 0.375rem;
+  }
+  & a:not([data-slot]) {
+    color: var(--brand-text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--brand-text) 35%, transparent);
+    text-underline-offset: 4px;
+  }
+  & a:not([data-slot]):hover {
+    text-decoration-color: var(--brand-text);
+  }
+}
