@@ -1,0 +1,11 @@
+/*
+ * Mate stylesheet entry.
+ *
+ * In your app's CSS:
+ *   @import "tailwindcss";
+ *   @import "./mate/index.css";
+ */
+@import './tokens.css';
+@import './palettes.css';
+@import './theme.css';
+@import './base.css';

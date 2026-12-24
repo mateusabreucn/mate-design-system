@@ -1,0 +1,283 @@
+/*
+ * Colors
+ * ------
+ * Two independent choices:
+ *
+ *   data-brand  one color for the whole interface: buttons and marked states at
+ *               full strength, then the page, surfaces, edges and text tinted
+ *               with it. neutral means no brand: black, white and gray.
+ *               neutral | green | blue | plum | clay | ochre | custom
+ *   data-base   the shade of gray when there is no brand, or when the brand is
+ *               kept out of the neutrals with data-tint="none".
+ *               neutral | zinc | stone
+ *
+ * Set them on <html> or on any subtree:
+ *   <html data-brand="blue">
+ *
+ * Any color works as a brand. Mate picks black or white text for it:
+ *   <html data-brand="custom" style="--brand: #ff5a1f">
+ *
+ * Two kinds of edge, on purpose:
+ *   --border  structure you read: dividers, table rows, outlines of panels
+ *   --input   things you operate: fields, checkboxes, outline buttons (3:1)
+ *
+ * --muted, --accent and --secondary are glazes: translucent ink that darkens
+ * whatever is underneath, so they stay visible on the page and on a card.
+ */
+
+/* A base is a hue and a chroma. Everything else is derived below. */
+
+:root,
+[data-base='neutral'] {
+  --base-hue: 0;
+  --base-chroma: 0;
+}
+
+[data-base='zinc'] {
+  --base-hue: 264;
+  --base-chroma: 0.012;
+}
+
+[data-base='stone'] {
+  --base-hue: 70;
+  --base-chroma: 0.01;
+}
+
+:root,
+[data-base],
+[data-brand] {
+  /* Text on a surface is the page text. Declared here so a subtree with its own color gets its own. */
+  --surface-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  /* For looks drawn with lines: use it as --border. It follows the contrast setting. */
+  --border-strong: oklch(from var(--input) l c h / 0.7);
+}
+
+:root,
+[data-base] {
+  --background: light-dark(
+    oklch(1 0 0),
+    oklch(0.17 calc(var(--base-chroma) * 0.6) var(--base-hue))
+  );
+  --foreground: light-dark(
+    oklch(0.18 var(--base-chroma) var(--base-hue)),
+    oklch(0.965 calc(var(--base-chroma) * 0.3) var(--base-hue))
+  );
+  --surface: light-dark(
+    oklch(0.967 calc(var(--base-chroma) * 0.4) var(--base-hue)),
+    oklch(0.215 calc(var(--base-chroma) * 0.8) var(--base-hue))
+  );
+  --popover: light-dark(oklch(1 0 0), oklch(0.245 calc(var(--base-chroma) * 0.9) var(--base-hue)));
+  --muted: light-dark(
+    oklch(0.18 var(--base-chroma) var(--base-hue) / 0.065),
+    oklch(0.98 var(--base-chroma) var(--base-hue) / 0.085)
+  );
+  --muted-foreground: light-dark(
+    oklch(0.47 calc(var(--base-chroma) * 1.4) var(--base-hue)),
+    oklch(0.735 calc(var(--base-chroma) * 1.2) var(--base-hue))
+  );
+  --accent: var(--muted);
+  --secondary: light-dark(
+    oklch(0.18 var(--base-chroma) var(--base-hue) / 0.085),
+    oklch(0.98 var(--base-chroma) var(--base-hue) / 0.11)
+  );
+  --border: light-dark(
+    oklch(0.18 var(--base-chroma) var(--base-hue) / 0.13),
+    oklch(0.98 var(--base-chroma) var(--base-hue) / 0.14)
+  );
+  --input: light-dark(
+    oklch(0.62 calc(var(--base-chroma) * 1.2) var(--base-hue)),
+    oklch(0.56 calc(var(--base-chroma) * 1.2) var(--base-hue))
+  );
+}
+
+/* Without a brand, primary is ink, and so is the brand used as text. */
+
+:root,
+[data-base],
+[data-brand='neutral'] {
+  --primary: light-dark(
+    oklch(0.21 var(--base-chroma) var(--base-hue)),
+    oklch(0.95 calc(var(--base-chroma) * 0.3) var(--base-hue))
+  );
+  --primary-foreground: light-dark(oklch(0.99 0 0), oklch(0.18 0 0));
+  --brand-text: var(--foreground);
+  --ring: light-dark(
+    oklch(0.21 var(--base-chroma) var(--base-hue)),
+    oklch(0.95 calc(var(--base-chroma) * 0.3) var(--base-hue))
+  );
+}
+
+/* A brand is one color. */
+
+[data-brand='green'] {
+  --brand: oklch(0.44 0.095 152);
+}
+[data-brand='blue'] {
+  --brand: oklch(0.45 0.17 264);
+}
+[data-brand='plum'] {
+  --brand: oklch(0.42 0.14 345);
+}
+[data-brand='clay'] {
+  --brand: oklch(0.55 0.165 36);
+}
+[data-brand='ochre'] {
+  --brand: oklch(0.82 0.155 86);
+}
+
+/*
+ * Light mode uses the brand as given. Dark mode lifts it so it stays visible
+ * on a dark page. Text on top is black or white, whichever reads better:
+ * 0.179 is the luminance where both reach 4.58:1, and the clamp() turns "below
+ * that" into 1 (white) and "above" into 0 (black). So any brand passes 4.5:1.
+ * The focus ring is held to a lightness that keeps 3:1 against the page, even
+ * for a pale brand. --brand-text is the brand dark enough to read as text.
+ */
+[data-brand]:where(:not([data-brand='neutral'])) {
+  --primary: light-dark(var(--brand), oklch(from var(--brand) max(l, 0.7) min(c, 0.17) h));
+  --primary-foreground: light-dark(
+    color(
+      from var(--brand) srgb-linear
+        clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 100000, 1)
+        clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 100000, 1)
+        clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 100000, 1)
+    ),
+    oklch(0 0 0)
+  );
+  --ring: light-dark(
+    oklch(from var(--brand) min(l, 0.6) c h),
+    oklch(from var(--brand) max(l, 0.7) min(c, 0.17) h)
+  );
+  --brand-text: light-dark(
+    oklch(from var(--brand) min(l, 0.45) c h),
+    oklch(from var(--brand) max(l, 0.76) min(c, 0.17) h)
+  );
+}
+
+/*
+ * The brand in everything else. Lightness is fixed, so contrast does not depend
+ * on the color. Only its hue and a share of its chroma come through, which also
+ * means a gray brand leaves the interface gray.
+ */
+[data-brand]:where(:not([data-brand='neutral'])):where(:not([data-tint='none'])) {
+  --background: light-dark(
+    oklch(from var(--brand) 0.985 calc(min(c, 0.17) * 0.07) h),
+    oklch(from var(--brand) 0.185 calc(min(c, 0.17) * 0.17) h)
+  );
+  --surface: light-dark(
+    oklch(from var(--brand) 0.94 calc(min(c, 0.17) * 0.27) h),
+    oklch(from var(--brand) 0.245 calc(min(c, 0.17) * 0.28) h)
+  );
+  --popover: light-dark(
+    oklch(from var(--brand) 0.995 calc(min(c, 0.17) * 0.025) h),
+    oklch(from var(--brand) 0.275 calc(min(c, 0.17) * 0.3) h)
+  );
+  --foreground: light-dark(
+    oklch(from var(--brand) 0.24 calc(min(c, 0.17) * 0.42) h),
+    oklch(from var(--brand) 0.965 calc(min(c, 0.17) * 0.1) h)
+  );
+  --muted-foreground: light-dark(
+    oklch(from var(--brand) 0.43 calc(min(c, 0.17) * 0.48) h),
+    oklch(from var(--brand) 0.79 calc(min(c, 0.17) * 0.34) h)
+  );
+  --muted: light-dark(
+    oklch(from var(--brand) 0.5 min(c, 0.17) h / 0.11),
+    oklch(from var(--brand) 0.85 min(c, 0.12) h / 0.1)
+  );
+  --accent: var(--muted);
+  --secondary: light-dark(
+    oklch(from var(--brand) 0.5 min(c, 0.17) h / 0.17),
+    oklch(from var(--brand) 0.85 min(c, 0.12) h / 0.16)
+  );
+  --border: light-dark(
+    oklch(from var(--brand) 0.42 min(c, 0.17) h / 0.24),
+    oklch(from var(--brand) 0.85 min(c, 0.12) h / 0.22)
+  );
+  --input: light-dark(
+    oklch(from var(--brand) 0.57 calc(min(c, 0.17) * 0.75) h),
+    oklch(from var(--brand) 0.6 calc(min(c, 0.17) * 0.6) h)
+  );
+}
+
+/*
+ * Contrast: data-contrast="less | standard | more" on <html>. Without it, the
+ * operating system decides between standard and more.
+ *
+ * Less: softer ink and lighter dividers, for people who find pure black on white
+ * tiring. Text still passes 4.5:1 and fields 3:1.
+ */
+[data-contrast='less'],
+[data-contrast='less'] [data-base] {
+  --foreground: light-dark(
+    oklch(0.36 calc(var(--base-chroma) * 1.2) var(--base-hue)),
+    oklch(0.85 calc(var(--base-chroma) * 0.6) var(--base-hue))
+  );
+  --border: light-dark(
+    oklch(0.18 var(--base-chroma) var(--base-hue) / 0.09),
+    oklch(0.98 var(--base-chroma) var(--base-hue) / 0.09)
+  );
+}
+
+[data-contrast='less'],
+[data-contrast='less'] [data-base],
+[data-contrast='less'] [data-brand] {
+  --border-strong: oklch(from var(--input) l c h / 0.4);
+}
+
+[data-contrast='less']:where(:not([data-brand]), [data-brand='neutral']) {
+  --primary: light-dark(
+    oklch(0.36 calc(var(--base-chroma) * 1.2) var(--base-hue)),
+    oklch(0.85 calc(var(--base-chroma) * 0.6) var(--base-hue))
+  );
+}
+
+[data-contrast='less'][data-brand]:where(:not([data-brand='neutral'])):where(:not([data-tint='none'])),
+[data-contrast='less'] [data-brand]:where(:not([data-brand='neutral'])):where(:not([data-tint='none'])) {
+  --foreground: light-dark(
+    oklch(from var(--brand) 0.36 calc(min(c, 0.17) * 0.5) h),
+    oklch(from var(--brand) 0.87 calc(min(c, 0.17) * 0.2) h)
+  );
+  --border: light-dark(
+    oklch(from var(--brand) 0.42 min(c, 0.17) h / 0.15),
+    oklch(from var(--brand) 0.85 min(c, 0.12) h / 0.14)
+  );
+}
+
+/*
+ * More: secondary text at 7:1, dividers at 3:1 and fields outlined in ink.
+ * The two blocks must stay the same: CSS cannot join a media query and a selector.
+ */
+[data-contrast='more'],
+[data-contrast='more'] [data-base],
+[data-contrast='more'] [data-brand] {
+  --muted-foreground: light-dark(
+    oklch(from var(--foreground) 0.32 c h),
+    oklch(from var(--foreground) 0.9 c h)
+  );
+  --border: light-dark(
+    oklch(from var(--foreground) 0.5 c h),
+    oklch(from var(--foreground) 0.68 c h)
+  );
+  --input: var(--foreground);
+  --border-strong: var(--foreground);
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-contrast]),
+  :root:not([data-contrast]) [data-base],
+  :root:not([data-contrast]) [data-brand] {
+    --muted-foreground: light-dark(
+      oklch(from var(--foreground) 0.32 c h),
+      oklch(from var(--foreground) 0.9 c h)
+    );
+    --border: light-dark(
+      oklch(from var(--foreground) 0.5 c h),
+      oklch(from var(--foreground) 0.68 c h)
+    );
+    --input: var(--foreground);
+    --border-strong: var(--foreground);
+  }
+}

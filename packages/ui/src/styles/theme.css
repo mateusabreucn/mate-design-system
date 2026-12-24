@@ -1,0 +1,108 @@
+/*
+ * Tailwind bridge
+ * ---------------
+ * Exposes the semantic tokens as Tailwind utilities (bg-primary, text-muted-foreground,
+ * rounded-lg, font-display, shadow-popup ...). `inline` keeps the var() reference in
+ * the generated CSS so palettes and modes can change values at runtime.
+ */
+
+/* dark: is class-based so it stays in sync with ThemeProvider. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: var(--typeface-display);
+  --font-sans: var(--typeface-sans);
+  --font-mono: var(--typeface-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  /* The brand as text: text-brand. Ink when there is no brand. */
+  --color-brand: var(--brand-text);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-overlay: var(--overlay);
+
+  --default-border-width: var(--line);
+
+  --radius-xs: calc(var(--radius) * 0.5);
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.25);
+  --radius-xl: calc(var(--radius) * 1.75);
+  --radius-2xl: calc(var(--radius) * 2.5);
+
+  --shadow-xs: 0 1px 2px 0 var(--shadow-color);
+  --shadow-popup: 0 0 0 var(--line) var(--border), 0 12px 24px -12px var(--shadow-color-strong);
+  --shadow-dialog: 0 0 0 var(--line) var(--border), 0 32px 64px -24px var(--shadow-color-strong);
+
+  /* Mid-weights a variable face can hit exactly. Static faces round to 500 and 600. */
+  --font-weight-medium: 530;
+
+  --ease-out: var(--motion-ease-out);
+  --ease-in-out: var(--motion-ease-in-out);
+  --ease-drawer: var(--motion-ease-drawer);
+
+  --animate-spin-fast: spin 0.7s linear infinite;
+  --animate-shimmer: mate-shimmer 1.6s ease-in-out infinite;
+
+  @keyframes mate-shimmer {
+    0% {
+      background-position: 150% 0;
+    }
+    100% {
+      background-position: -50% 0;
+    }
+  }
+
+  @keyframes mate-indeterminate {
+    0% {
+      translate: -100% 0;
+    }
+    100% {
+      translate: 300% 0;
+    }
+  }
+
+}
+
+/*
+ * Titles. The display face with the weight, width and tracking its tokens ask
+ * for. Use it instead of font-display whenever text is set as a title.
+ */
+@utility type-display {
+  font-family: var(--typeface-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-width);
+  letter-spacing: var(--display-tracking);
+  word-spacing: var(--display-word-spacing);
+}
+
+/* Shared focus treatment: a crisp 2px outline in the brand color. */
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  &:focus-visible {
+    outline-color: var(--ring);
+  }
+}
