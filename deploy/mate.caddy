@@ -1,0 +1,13 @@
+# Site block for the shared Caddy of the VPS.
+mateds.mateusdev.io {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		# The site has no cookies. This stops it from ever setting one for the whole domain.
+		-Set-Cookie
+		-Server
+	}
+	request_body {
+		max_size 1KB
+	}
+	reverse_proxy mate-web:8080
+}
